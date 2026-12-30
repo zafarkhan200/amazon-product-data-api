@@ -17,6 +17,7 @@ import { productReviewsRoutes } from './routes/product-reviews.js';
 import { promoCodeRoutes } from './routes/promo-code-details.js';
 import { searchRoutes } from './routes/search.js';
 import { topProductReviewsRoutes } from './routes/top-product-reviews.js';
+import { walmartSearchRoutes } from './routes/walmart-search.js';
 import type { AppEnv } from './app-env.js';
 
 const app = new Hono<AppEnv>();
@@ -55,6 +56,7 @@ app.route('/asin-to-gtin', asinToGtinRoutes);
 app.route('/gtin-to-asin', gtinToAsinRoutes);
 app.route('/product-category-list', categoryListRoutes);
 app.route('/influencer-profile', influencerRoutes);
+app.route('/walmart/search', walmartSearchRoutes);
 
 app.notFound((c) =>
   c.json(
