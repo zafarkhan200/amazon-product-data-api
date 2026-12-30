@@ -85,6 +85,7 @@ export const openApiSpec: Obj = {
     { name: 'Discovery' },
     { name: 'Identifiers' },
     { name: 'Influencers' },
+    { name: 'Walmart' },
   ],
   security: [{ ApiMarketKey: [] }],
   paths: {
@@ -141,6 +142,29 @@ export const openApiSpec: Obj = {
           booleanFilter('deals_and_discounts', 'Only products with deals'),
         ],
       }),
+    },
+    '/walmart/search': {
+      get: {
+        summary: 'Walmart US product search',
+        description: 'Searches Walmart.com (United States) using a separate Walmart scraping configuration. This endpoint does not accept an Amazon country parameter.',
+        tags: ['Walmart'],
+        parameters: [
+          p('query', { type: 'string', minLength: 1, maxLength: 200 }, 'Walmart search keywords', true),
+          p('page', { type: 'integer', minimum: 1, maximum: 20, default: 1 }, 'Page number'),
+          fresh,
+        ],
+        responses: {
+          200: {
+            description: 'Successful Walmart US search response',
+            content: {
+              'application/json': {
+                schema: { allOf: [ref('SuccessEnvelope'), { type: 'object', properties: { data: ref('WalmartSearchData') } }] },
+              },
+            },
+          },
+          ...errorResponses,
+        },
+      },
     },
     '/product-details': {
       get: operation({
@@ -342,6 +366,34 @@ export const openApiSpec: Obj = {
           sales_volume: { type: 'string' },
           delivery_text: { type: 'string' },
           badges: { type: 'array', items: { type: 'string' } },
+        },
+      },
+      WalmartProduct: {
+        type: 'object',
+        required: ['item_id', 'title', 'url'],
+        properties: {
+          item_id: { type: 'string' },
+          title: { type: 'string' },
+          url: { type: 'string', format: 'uri' },
+          photo: { type: 'string', nullable: true, format: 'uri' },
+          price: { type: 'number', nullable: true },
+          original_price: { type: 'number', nullable: true },
+          currency: { type: 'string', nullable: true },
+          rating: { type: 'number', nullable: true },
+          review_count: { type: 'integer', nullable: true },
+          availability: { type: 'string', nullable: true },
+          seller: { type: 'string', nullable: true },
+        },
+      },
+      WalmartSearchData: {
+        type: 'object',
+        required: ['marketplace', 'query', 'page', 'total_products', 'products'],
+        properties: {
+          marketplace: { type: 'string', enum: ['US'] },
+          query: { type: 'string' },
+          page: { type: 'integer' },
+          total_products: { type: 'integer' },
+          products: { type: 'array', items: ref('WalmartProduct') },
         },
       },
       ProductDetails: {
