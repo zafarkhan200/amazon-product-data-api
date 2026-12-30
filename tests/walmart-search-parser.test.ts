@@ -25,8 +25,8 @@ describe('parseWalmartSearch', () => {
   });
 
   it('returns an empty result for a valid no-product item stack', () => {
-    const html = fixture.replace('"items": [{', '"items": [{ "invalid": true,');
-    expect(() => parseWalmartSearch(html, 'none', 1)).not.toThrow();
+    const html = fixture.replace('"usItemId": "13802306327"', '"usItemId": ""');
+    expect(parseWalmartSearch(html, 'none', 1).products).toHaveLength(0);
   });
 
   it('rejects robot or human challenge pages even when HTML is returned', () => {
