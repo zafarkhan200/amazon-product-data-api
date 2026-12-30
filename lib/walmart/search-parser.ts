@@ -88,7 +88,7 @@ export function parseWalmartSearch(html: string, query: string, page: number): W
     const itemId = raw.usItemId;
     const title = raw.name;
     const url = productUrl(raw.canonicalUrl);
-    if ((typeof itemId !== 'string' && typeof itemId !== 'number') || typeof title !== 'string' || !url) return [];
+    if ((typeof itemId !== 'string' && typeof itemId !== 'number') || String(itemId).trim() === '' || typeof title !== 'string' || !url) return [];
 
     const priceDetails = readPath(raw, ['priceInfo', 'priceDetails']);
     const currency = isObject(priceDetails) && typeof priceDetails.currency === 'string'
