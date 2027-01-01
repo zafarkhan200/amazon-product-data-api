@@ -104,7 +104,9 @@ export function parseOffers(
         ['[aria-label*="feedback"]', '[aria-label*="Feedback"]', '[aria-label*="seller"]', '[data-hook="seller-rating"]'],
         'aria-label',
       ) ?? firstText(row, ['[data-hook="seller-rating"]']);
-    const feedbackPercentMatch = sellerFeedback?.match(/(\d{1,3}(?:[.,]\d+)?)\s*%/);
+    const feedbackPercentMatch = sellerFeedback?.match(
+      /(\d{1,3}(?:[.,]\d+)?)\s*(?:%|percent\b)/i,
+    );
     const feedbackCountMatch = sellerFeedback?.match(/([\d,.]+)\s*(?:ratings?|feedback(?:\s+ratings?)?)/i);
     const sellerFeedbackPercent = feedbackPercentMatch
       ? Number.parseFloat(feedbackPercentMatch[1]!.replace(',', '.'))
@@ -117,6 +119,7 @@ export function parseOffers(
       seller,
       seller_feedback_percent: sellerFeedbackPercent,
       seller_feedback_count: sellerFeedbackCount,
+      seller_rating: sellerFeedbackPercent,
       price,
       shipping,
       delivery_date: deliveryDate,

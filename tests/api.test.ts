@@ -28,7 +28,7 @@ describe('API envelope, auth and validation', () => {
     expect(spec.status).toBe(200);
     const document = (await spec.json()) as { openapi: string; paths: Record<string, unknown> };
     expect(document.openapi).toBe('3.0.3');
-    expect(Object.keys(document.paths).length).toBe(15);
+    expect(Object.keys(document.paths).length).toBe(16);
   });
 
   it('returns a consistent error envelope for bad parameters', async () => {
